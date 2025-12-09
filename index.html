@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simple Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f3f4f6;
+      padding: 20px;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .success {
+      color: #16a34a;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    #resultCard {
+      display: none; /* hidden initially */
+    }
+
+    .result-list {
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .result-list li {
+      margin-bottom: 6px;
+    }
+
+    .result-label {
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Registration Form</h1>
+
+    <!-- FORM CARD -->
+    <div class="card">
+      <form id="regForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Mobile Number</label>
+            <input id="phone" type="tel" required />
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Male" checked /> Male</label>
+              <label><input type="radio" name="gender" value="Female" /> Female</label>
+              <label><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="course">Course Applied For</label>
+            <select id="course" required>
+              <option value="">-- Select --</option>
+              <option value="B.E / B.Tech - CSE">B.E / B.Tech - CSE</option>
+              <option value="B.E / B.Tech - ECE">B.E / B.Tech - ECE</option>
+              <option value="B.E / B.Tech - Mechanical">B.E / B.Tech - Mechanical</option>
+              <option value="BCA">BCA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <input id="city" type="text" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="remarks">Remarks (optional)</label>
+          <textarea id="remarks" placeholder="Any additional info..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+      </form>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="card" id="resultCard">
+      <div class="success">Form submitted successfully. Details are shown below:</div>
+      <ul class="result-list">
+        <li><span class="result-label">Name:</span> <span id="rName"></span></li>
+        <li><span class="result-label">Email:</span> <span id="rEmail"></span></li>
+        <li><span class="result-label">Mobile:</span> <span id="rPhone"></span></li>
+        <li><span class="result-label">Gender:</span> <span id="rGender"></span></li>
+        <li><span class="result-label">Course:</span> <span id="rCourse"></span></li>
+        <li><span class="result-label">City:</span> <span id="rCity"></span></li>
+        <li><span class="result-label">Address:</span> <span id="rAddress"></span></li>
+        <li><span class="result-label">Remarks:</span> <span id="rRemarks"></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("regForm");
+    const resultCard = document.getElementById("resultCard");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault(); // stop page reload
+
+      // get values
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const remarks = document.getElementById("remarks").value.trim() || "—";
+
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const course = document.getElementById("course").value;
+
+      // put values into result section
+      document.getElementById("rName").textContent = name;
+      document.getElementById("rEmail").textContent = email;
+      document.getElementById("rPhone").textContent = phone;
+      document.getElementById("rGender").textContent = gender;
+      document.getElementById("rCourse").textContent = course;
+      document.getElementById("rCity").textContent = city;
+      document.getElementById("rAddress").textContent = address;
+      document.getElementById("rRemarks").textContent = remarks;
+
+      // show result card
+      resultCard.style.display = "block";
+
+      // scroll to result
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
